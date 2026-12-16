@@ -31,12 +31,30 @@ O modelo é composto por **6 labels de nós** e **5 tipos de relacionamentos**:
 ![Modelo do Grafo](docs/schema-grafo.png)
 
 ### Nós e Propriedades
-- **`:User`** — `{id}` (UUID do ouvinte no ListenBrainz)
-- **`:Music`** — `{recording_mbid, release_mbid, title, disambiguation, first_release_date, rating}`
-- **`:Artist`** — `{artista_mbid, name, country, area, life_span, ended, rating}`
-- **`:Genre`** — `{genre}`
-- **`:Type`** — `{type, gender}` (ex.: *Person*, *Group*)
-- **`:Tag`** — `{tag}` (principais tags da comunidade do MusicBrainz por artista)
+- **`:User`**
+  - `{id}`: UUID único do ouvinte no dataset ListenBrainz MLHD+
+- **`:Music`**
+  - `{recording_mbid}`: Identificador único (MBID) da gravação no MusicBrainz
+  - `{release_mbid}`: Identificador único (MBID) do lançamento/álbum associado à reprodução
+  - `{title}`: Título oficial da faixa
+  - `{disambiguation}`: Informação complementar usada para diferenciar gravações com o mesmo nome (ex.: *live*, *remix*, *remaster*)
+  - `{first_release_date}`: Data em que a gravação foi lançada comercialmente pela primeira vez
+  - `{rating}`: Nota média atribuída à faixa pela comunidade do MusicBrainz
+- **`:Artist`**
+  - `{artista_mbid}`: Identificador único (MBID) do artista no MusicBrainz
+  - `{name}`: Nome oficial ou artístico
+  - `{country}`: Código ISO do país de origem do artista (ex.: `US`, `GB`, `BR`)
+  - `{area}`: Região, cidade ou localidade principal associada ao início de atividade do artista
+  - `{life_span}`: Data de nascimento do artista ou de fundação do grupo
+  - `{ended}`: Indicador booleano (`true`/`false`) que informa se o artista já encerrou as atividades ou faleceu
+  - `{rating}`: Nota média atribuída ao artista pela comunidade do MusicBrainz
+- **`:Genre`**
+  - `{genre}`: Nome do gênero musical oficial associado à faixa (ex.: *rock*, *pop*, *electronic*)
+- **`:Type`**
+  - `{type}`: Categoria da entidade artística no MusicBrainz (ex.: *Person*, *Group*, *Orchestra*)
+  - `{gender}`: Gênero declarado quando o artista é uma pessoa física (ex.: *Male*, *Female*, *Non-binary*)
+- **`:Tag`**
+  - `{tag}`: Principais tags descritivas atribuídas pela comunidade do MusicBrainz aos artistas
 
 ### Relacionamentos
 - `(:User)-[:LISTEN {timestamp}]->(:Music)`
